@@ -21,39 +21,46 @@ Two peer-reviewed publications (IEEE Xplore + IJRASET). Currently targeting **De
 
 ## ✅ Completed Projects
 
-### Analog IC Design — Cadence Virtuoso (GPDK090 / UMC 65nm)
-
-| Project | Key Results | Tools |
-|---------|------------|-------|
-| [CMOS Inverter — Schematic, Layout, DRC/LVS](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/90nm%20(GPDK090)/CMOS%20Inverter) | DC + transient char · VM sweep · W/L parametric · LTSpice cross-check | Cadence Virtuoso · LTSpice |
-| [3-Stage Ring Oscillator](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/90nm%20(GPDK090)/Ring%20Oscillator) | **f = 1.45 GHz**, tp = 115 ps · W-L sweep (freq/power CSV + plots) | Cadence Virtuoso · GPDK090 |
-| [UMC 65nm Standard Cell Design — Inverter, Tri-State Inverter, D Flip-Flop](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/65nm%20(UMC)/Standard%20Cell%20Design%20(EEE8127)) | Full DRC/LVS/PEX flow · pre/post-PEX timing & energy · fanout analysis · wire delay · energy-VDD sweep | Cadence Virtuoso · Calibre · Spectre |
-
-**45nm Analog IC Design Series — ✅ Completed (GPDK045):**
-
-*Project 01 — Two-Stage Miller-Compensated OTA:*
-- DC gain 75.6 dB · GBW 57.5 MHz · PM 60.9° · CMRR 76.4 dB · PSRR 164.4 dB
-- 9-corner sweep · DRC/LVS/PEX clean · M6 series-chain defect root-caused and documented
-
-*Project 02 — OTA_LDO Error Amplifier:*
-- STB verified: 79.1 dB gain · 46.87 MHz GBW · 77.5° PM (TT/27°C)
-- DRC clean (0 violations) · LVS matched (2 waivers) · M6/M7 parallel strapping fix applied
-- Bistable DC convergence solution (V_TEMP + L_TEMP + inner iprobe) fully documented
-
-*Project 03 — 1.2V/50mA LDO Voltage Regulator:*
-- Schematic: PM 46.57°–74.99° across 100µA–50mA · Line reg 0.19 mV/V · Load reg 0.094 mV · PSR 71.8 dB @ 100Hz
-- Post-layout (C-only PEX): PM 43.1°–73.8° · All 9 PVT corners pass (min 67.42° at SS/−40°C)
-- DRC clean (0 violations) · LVS matched (5 waivers) · C-only PEX — RB re-injection method documented
+### Cadence Virtuoso — Analog IC Design
 
 ---
 
-**Newcastle University — EEE8127 Digital IC Design highlights:**
+#### 🔷 45nm GPDK045 — Analog IC Design Series
 
-- **Inverter (65nm):** Logical Effort sizing with DRC-driven correction (2:1 → 1.6:1 for dual-contact rule). Post-PEX: tpHL +12.3%, energy/cycle +42.6% vs. schematic. Physical explanation documented.
-- **Fanout Analysis:** LE model tested at FO0–FO4. Schematic Cin = 0.703 fF, extracted Cin = 1.078 fF (+53%). LE overestimates delay by up to 60% at FO4 — Cpar/Cin ≈ 4:1 at 65nm.
-- **Wire Delay:** Elmore RC validated — 1 µm vs 100 µm M1 wire. Crossover at **~55 µm** (one gate delay = wire delay). M1 capacitance: 0.113 fF/µm (matches PDK spec).
-- **Energy–VDD Sweep:** 48-stage chain, 0.4V–2.0V. **MEP at 0.8V** (25.5% energy saving, 2× delay cost). EDP minimum at 1.2–1.4V. Alpha-power law non-linearity quantified.
-- **D Flip-Flop:** Master-slave from verified sub-cells. Post-PEX energy = 174.6 fJ vs 89.5 fJ schematic (+95.1%). Dual-spike structure explained and linked to clock gating motivation.
+| # | Project | Key Results | Status |
+|---|---------|-------------|--------|
+| P01 | [Two-Stage Miller-Compensated OTA](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_01_Two_Stage_OTA_45nm) | Gain 75.6 dB · GBW 57.5 MHz · PM 60.9° · CMRR 76.4 dB · PSRR 164.4 dB · 9-corner sweep · DRC/LVS/PEX | ✅ Complete |
+| P02 | [OTA_LDO Error Amplifier](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_02_OTA_LDO_Error_Amplifier) | Gain 79.1 dB · GBW 46.87 MHz · PM 77.5° · DRC/LVS clean · M6/M7 parallel strapping fix · PEX complete | ✅ Complete |
+| P03 | [1.2V LDO Voltage Regulator](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_03_LDO_Voltage_Regulator) | Schematic PM 46.57°–74.99° · Post-layout 43.1°–73.8° · 9 PVT corners · DRC/LVS · C-only PEX | ✅ Complete |
+
+---
+
+#### 🔷 65nm UMC — Standard Cell Design (EEE8127, Newcastle University)
+
+**Part A — Standard Cell Design & Verification**
+
+| Cell | Pre-layout → Post-layout | Key Result |
+|------|--------------------------|------------|
+| [Inverter (inv1)](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/65nm%20(UMC)/Standard%20Cell%20Design%20(EEE8127)/Part_A/Inverter) | tpHL: 32.05 → 35.99 ps (+12.3%) · Energy: 1.748 → 2.493 fJ (+42.6%) | Logical Effort sizing 2:1 → 1.6:1 (DRC-driven correction) · Full DRC/LVS/PEX signoff |
+| [Tri-State Inverter](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/65nm%20(UMC)/Standard%20Cell%20Design%20(EEE8127)/Part_A/Tristate_Inverter) | tpHL: 46.74 → 50.65 ps (+8.4%) · Energy: 4.326 → 5.078 fJ (+17.4%) | Layout · DRC/LVS/PEX |
+| [D Flip-Flop](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/65nm%20(UMC)/Standard%20Cell%20Design%20(EEE8127)/Part_A/D_Flip_Flop) | Energy: 89.49 → 174.6 fJ (+95.1%) | Master-slave hierarchical build · dual-spike structure linked to clock gating motivation |
+
+**Part B — Experimental Characterisation**
+
+| Experiment | Key Finding |
+|-----------|-------------|
+| [Fanout Analysis (FO0–FO4)](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/65nm%20(UMC)/Standard%20Cell%20Design%20(EEE8127)/Part_B/Experiment_1_Fanout) | Cin(schematic) = 0.703 fF · Cin(extracted) = 1.078 fF (+53%) · Cpar/Cin ≈ 3.9× · LE overestimates delay by 60% at FO4 |
+| [Wire Delay (1µm vs 100µm M1)](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/65nm%20(UMC)/Standard%20Cell%20Design%20(EEE8127)/Part_B/Experiment_2_Wire_Delay) | Wire-added delay = 61.62 ps · C_wire = 0.113 fF/µm · Crossover length ~55µm (wire delay = one gate delay) |
+| [Energy–VDD Sweep (48-stage chain)](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/65nm%20(UMC)/Standard%20Cell%20Design%20(EEE8127)/Part_B/Experiment_3_Energy_VDD) | MEP at 0.8V (E = 0.719 fJ, 25.5% below nominal) · EDP minimum at 1.2–1.4V · Circuit fails below 0.4V |
+
+---
+
+#### 🔷 90nm GPDK090
+
+| Project | Key Results |
+|---------|-------------|
+| [CMOS Inverter](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/90nm%20(GPDK090)/CMOS%20Inverter) | Schematic · Layout · DRC/LVS · DC/transient · VM parametric sweep · W/L ratio sweep · LTSpice cross-validation |
+| [Ring Oscillator](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/90nm%20(GPDK090)/Ring%20Oscillator) | **f = 1.45 GHz** (tp = 115 ps/stage) · W-L sweep · freq/power CSV + plots |
 
 ---
 
@@ -125,16 +132,13 @@ Complete physical design flow from RTL to manufacturing-ready GDSII using OpenLa
 | 4 | [STA Timing Closure — Custom Constraints & ECO](https://github.com/sachinathani05/VLSI/tree/main/RTL_to_GDSII_Projects/P4_STA_Timing_Closure) | OpenSTA · SDC · TCL Scripting | 🟡 In Progress |
 | 5 | [RISC-V ALU — Full Stack Integration](https://github.com/sachinathani05/VLSI/tree/main/RTL_to_GDSII_Projects/P5_RISCV_ALU_Full_Stack) | RTL → Synthesis → P&R → GDSII | 🟡 In Progress |
 
-### Advanced Analog IC Design — Cadence Virtuoso 45nm
+### Upcoming — Cadence Virtuoso 45nm
 
 | # | Project | Key Technique | Status |
 |---|---------|--------------|--------|
-| 1 | [Two-Stage Miller-Compensated OTA](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_01_Two_Stage_OTA_45nm) | Schematic · 9-corner sweep · DRC/LVS/PEX · M6 series-chain root-cause | ✅ Completed |
-| 2 | [OTA_LDO Error Amplifier](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_02_OTA_LDO_Error_Amplifier) | 79.1dB · 46.87MHz GBW · 77.5° PM · DRC/LVS clean · M6/M7 parallel strapping fix | ✅ Completed |
-| 3 | [1.2V LDO Voltage Regulator](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_03_LDO_Voltage_Regulator) | Full sub-system · Schematic STB + PVT · Layout · DRC/LVS · C-only PEX · Post-layout STB 9 corners | ✅ Completed |
-| 4 | 6T SRAM Bit-Cell Array (4×4) | SNM butterfly curves · DRC/LVS · Yield analysis | 🔜 Planned |
-| 5 | StrongARM Latch — High-Speed Comparator | Metastability · Common-centroid layout · PEX timing | 🔜 Planned |
-| 6 | Switched-Capacitor Integrator | Charge injection · Capacitor matching · MOM layout | 🔜 Planned |
+| P04 | 6T SRAM Bit-Cell Array (4×4) | SNM butterfly curves · Read/write margin · DRC/LVS · Yield analysis | 🔜 Planned |
+| P05 | StrongARM Latch — High-Speed Comparator | Metastability · Common-centroid layout · PEX timing | 🔜 Planned |
+| P06 | Switched-Capacitor Integrator | Charge injection · Capacitor matching · MOM layout | 🔜 Planned |
 
 ### MSc Dissertation — Newcastle University (2026)
 *Details to follow on completion — September 2026.*
