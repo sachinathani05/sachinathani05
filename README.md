@@ -32,6 +32,7 @@ Two peer-reviewed publications (IEEE Xplore + IJRASET). Currently targeting **De
 | P01 | [Two-Stage Miller-Compensated OTA](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_01_Two_Stage_OTA_45nm) | Gain 75.6 dB · GBW 57.5 MHz · PM 60.9° · CMRR 76.4 dB · PSRR 164.4 dB · 9-corner sweep · DRC/LVS/PEX | ✅ Complete |
 | P02 | [OTA_LDO Error Amplifier](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_02_OTA_LDO_Error_Amplifier) | Gain 79.1 dB · GBW 46.87 MHz · PM 77.5° · DRC/LVS clean · M6/M7 parallel strapping fix · PEX complete | ✅ Complete |
 | P03 | [1.2V LDO Voltage Regulator](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_03_LDO_Voltage_Regulator) | Schematic PM 46.57°–74.99° · Post-layout 43.1°–73.8° · 9 PVT corners · DRC/LVS · C-only PEX | ✅ Complete |
+| P04 | [6T SRAM Bit-Cell & 8×8 Array](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_04_6T_SRAM%20_Bit-Cell_Array_(8%C3%978)) | CR=2.5 · Read SNM 140.0mV/138.6mV (pre/post) · MC yield 98.5% (200 runs) · 8×8 array · full read-path (precharge + sense amp, schematic + PEX) · DRC/LVS | ✅ Complete |
 
 ---
 
@@ -136,7 +137,6 @@ Complete physical design flow from RTL to manufacturing-ready GDSII using OpenLa
 
 | # | Project | Key Technique | Status |
 |---|---------|--------------|--------|
-| P04 | 6T SRAM Bit-Cell Array (4×4) | SNM butterfly curves · Read/write margin · DRC/LVS · Yield analysis | 🔜 Planned |
 | P05 | StrongARM Latch — High-Speed Comparator | Metastability · Common-centroid layout · PEX timing | 🔜 Planned |
 | P06 | Switched-Capacitor Integrator | Charge injection · Capacitor matching · MOM layout | 🔜 Planned |
 
