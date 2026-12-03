@@ -14,7 +14,7 @@ Cadence Virtuoso · Spectre · Assura DRC/LVS/RCX · GPDK045
 
 ## About
 
-Seven full-custom analog designs in 45nm GPDK045 — two-stage OTA, OTA-LDO error amplifier, LDO voltage regulator, StrongARM latch comparator, 1.2 GHz CP-PLL, 6T SRAM array and a bandgap reference — taken from schematic through characterisation, full-custom layout and DRC/LVS/PEX in Cadence Virtuoso. Multi-corner PVT and Monte Carlo analysis across the series; the bandgap layout is in progress.
+Seven full-custom analog ICs in 45nm GPDK045 — two-stage OTA, LDO error amplifier, 1.2V LDO, StrongARM latch comparator, 1.2 GHz CP-PLL, 6T SRAM array and bandgap reference — from schematic to DRC/LVS/PEX in Cadence Virtuoso (bandgap layout in progress). Multi-corner PVT and Monte Carlo across the series.
 
 MSc Microelectronics, Newcastle University (2026). 2.5 years industry experience in functional verification and test automation — the root-cause documentation discipline from that role carries directly into DRC waiver logs and layout sign-off.
 
@@ -32,12 +32,12 @@ All projects: Cadence Virtuoso IC6.1.5 · Spectre · Assura DRC / LVS / RCX · P
 
 | # | Project | Key Results |
 |---|---------|-------------|
-| P01 | [Two-Stage Miller-Compensated OTA](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_01_Two_Stage_OTA_45nm) | Gain 75.6 dB · GBW 57.5 MHz · PM 60.9° · CMRR 76.4 dB · PSRR 164.4 dB · 9-corner PVT · DRC/LVS/PEX |
-| P02 | [OTA — LDO Error Amplifier](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_02_OTA_LDO_Error_Amplifier) | Gain 79.1 dB · GBW 46.87 MHz · PM 77.5° (CL=10pF, TT/27°C) · DRC/LVS clean · M6/M7 parallel-strapping fix |
-| P03 | [1.2V LDO Voltage Regulator](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_03_LDO_Voltage_Regulator) | VIN 1.8V → VOUT 1.2V · 100µA–50mA · Post-layout PM 43.1°–73.8° (9 corners) · PSR 71.8 dB@100Hz · dropout 220mV · 5-entry DRC waiver log with root-cause |
-| P04 | [6T SRAM Bitcell + 8×8 Array](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_04_6T_SRAM_Bit-Cell_Array_(8x8)) | CR=2.5 · Read SNM 140.0mV pre / 138.6mV post-layout · MC yield 98.5% (200 runs) · full read path (precharge + sense amp) · DRC/LVS/PEX |
+| P06 | [1.2 GHz Integer-16 Charge-Pump PLL — Full-Custom Layout](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_06_PLL_1p2GHz_Integer16_CP) | 75 MHz → 1.2 GHz (N=16) schematic lock · CP 49.07µA, 0.015% mismatch · full-custom layout 335×200µm (0.067mm², ≈9× smaller than reference) · DRC/LVS/antenna/IR/EM clean · post-layout RCX parasitic analysis complete · wiring capacitance root-caused and documented |
 | P05 | [StrongARM Latch Comparator](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_05_StrongARM_Latch) | Post-layout @1.1V: 48.7ps @10mV (TT/27°C) · worst PVT 94.4ps (ss/125°C) · energy 82.4fJ · kickback 9.8mV · systematic offset 1.03mV · custom per-device Monte Carlo σ=10.5mV (200 runs) · 9-corner PVT · 11T corrected topology |
-| P06 | [1.2 GHz Integer-16 Charge-Pump PLL — Full-Custom Layout](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_06_PLL_1p2GHz_Integer16_CP) | 75 MHz → 1.2 GHz (N=16) schematic lock · CP 49.07µA, 0.015% mismatch · full-custom layout 335×200µm (0.067mm², ≈9× smaller than reference) · DRC/LVS/antenna/IR/EM clean · post-layout RCX finding: ≈7fF wiring C per VCO node limits VCO to ≈0.75GHz (root-caused) |
+| P03 | [1.2V LDO Voltage Regulator](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_03_LDO_Voltage_Regulator) | VIN 1.8V → VOUT 1.2V · 100µA–50mA · Post-layout PM 43.1°–73.8° (9 corners) · PSR 71.8 dB@100Hz · dropout 220mV · 5-entry DRC waiver log with root-cause |
+| P02 | [OTA — LDO Error Amplifier](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_02_OTA_LDO_Error_Amplifier) | Gain 79.1 dB · GBW 46.87 MHz · PM 77.5° (CL=10pF, TT/27°C) · DRC/LVS clean · M6/M7 parallel-strapping fix |
+| P01 | [Two-Stage Miller-Compensated OTA](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_01_Two_Stage_OTA_45nm) | Gain 75.6 dB · GBW 57.5 MHz · PM 60.9° · CMRR 76.4 dB · PSRR 164.4 dB · 9-corner PVT · DRC/LVS/PEX |
+| P04 | [6T SRAM Bitcell + 8×8 Array](https://github.com/sachinathani05/VLSI/tree/main/Cadence%20Virtuoso/45nm/Project_04_6T_SRAM_Bit-Cell_Array_(8x8)) | CR=2.5 · Read SNM 140.0mV pre / 138.6mV post-layout · MC yield 98.5% (200 runs) · full read path (precharge + sense amp) · DRC/LVS/PEX |
 
 ---
 
@@ -99,7 +99,7 @@ All projects: Cadence Virtuoso IC6.1.5 · Spectre · Assura DRC / LVS / RCX · P
 `Cadence Spectre` · `Cadence Virtuoso ADE / ADE-XL` · `LTSpice` · `Verilog-A`
 
 ### Physical Design & Verification
-`Cadence Virtuoso Layout` · `Assura DRC / LVS / RCX` · `Mentor Calibre (DRC/LVS/PEX, 65nm)`
+`Cadence Virtuoso Layout` · `Assura DRC / LVS / RCX` · `Pegasus Verification System (DRC/LVS)` · `Mentor Calibre (DRC/LVS/PEX, 65nm)`
 
 ### Process Nodes
 `45nm GPDK045` · `65nm UMC` · `90nm GPDK090` · `SKY130 130nm`
